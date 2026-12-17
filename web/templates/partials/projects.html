@@ -1,0 +1,33 @@
+{{define "projects-area"}}
+<nav class="filters" aria-label="Filter projects by tag">
+  <ul class="filter-list">
+    {{range $f := .Filters}}
+    <li>
+      <a href="/?tag={{$f}}#projects" role="button" {{if eq $f $.ActiveTag}}aria-current="true"
+        class="filter-btn filter-btn-active" {{else}}class="filter-btn" {{end}} hx-get="/partials/projects?tag={{$f}}"
+        hx-target="#projects-area" hx-swap="innerHTML" hx-push-url="/?tag={{$f}}#projects">{{$f}}</a>
+    </li>
+    {{end}}
+  </ul>
+</nav>
+{{if .Projects}}
+<p class="meta project-count">Showing {{len .Projects}} project(s){{if ne .ActiveTag "All"}} tagged
+  “{{.ActiveTag}}”{{end}}</p>
+<div class="project-grid">
+  {{range .Projects}}
+  <article class="project-card">
+    <header>
+      <h3 class="project-name">{{.Name}}</h3>
+      <p class="meta project-meta">{{if .Org}}{{.Org}} · {{end}}{{.Period}}</p>
+    </header>
+    <p class="project-desc">{{.Description}}</p>
+    <footer class="project-tags">
+      {{range .Stack}}<span class="tag">{{.}}</span>{{end}}
+    </footer>
+  </article>
+  {{end}}
+</div>
+{{else}}
+<p>No projects for this tag.</p>
+{{end}}
+{{end}}

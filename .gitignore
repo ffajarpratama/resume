@@ -1,0 +1,9 @@
+/.opencode
+/graphify-out
+/resume
+/tmp
+.air.toml
+
+.DS_Store
+AGENTS.md
+opencode.json

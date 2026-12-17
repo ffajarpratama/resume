@@ -1,0 +1,41 @@
+{{define "base"}}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Profile.Name}} — {{.Profile.Title}}</title>
+  <meta name="description"
+    content="Backend Engineer with 4.5+ years building and scaling production Go services for platforms serving 290K+ registered users and processing 2M+ transactions.">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23333%22/><text x=%2250%22 y=%2268%22 font-size=%2260%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22>FP</text></svg>">
+  <link rel="stylesheet" href="/static/custom.css">
+  <script src="/static/vendor/htmx.min.js" defer></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="shell nav-inner">
+      <nav aria-label="Primary">
+        <ul class="site-nav-links">
+          <li><a href="#summary">Summary</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    {{template "content" .}}
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <small>Built with Go + HTMX + Vanilla CSS</small>
+    </div>
+  </footer>
+</body>
+
+</html>
+{{end}}
