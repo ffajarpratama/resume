@@ -24,6 +24,19 @@ docker build -t resume .
 docker run -p 8080:8080 resume
 ```
 
+Or via Compose (single service, loopback only — put the host Nginx
+reverse proxy in front in production):
+
+```sh
+docker compose up -d --build   # build + run on 127.0.0.1:8080
+docker compose logs -f resume
+docker compose down
+```
+
+Deploy/update on the server: `git pull && docker compose up -d --build`,
+then smoke-check `/` and `/healthz`. Rollback: `git checkout <previous>
+&& docker compose up -d --build`.
+
 ## Routes
 
 | Route | Purpose |

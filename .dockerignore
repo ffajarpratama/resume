@@ -1,0 +1,10 @@
+.git
+tmp/
+*.pdf
+resume
+.air.toml
+build-errors.log
+.opencode/
+graphify-out/
+.agents/
+.DS_Store
